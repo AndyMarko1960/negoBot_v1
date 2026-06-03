@@ -62,18 +62,20 @@ export default function Sidebar({ projectId, projectName, projectNumber }: Sideb
         })}
       </nav>
 
-      {/* AI Companions link */}
-      <div className="px-4 py-3 border-t border-[#E5E7EB]">
-        <Link
-          href={`/projects/${projectId}/companions`}
-          className={`flex items-center gap-2 text-[11px] py-1.5 transition-colors ${
-            pathname === `/projects/${projectId}/companions`
-              ? "text-[#2563EB] font-semibold"
-              : "text-[#6B7280] hover:text-[#111827]"
-          }`}
-        >
-          <span>🤖</span> AI Companions
-        </Link>
+      {/* Bottom links */}
+      <div className="px-4 py-3 border-t border-[#E5E7EB] space-y-1">
+        {[
+          { href: `/projects/${projectId}/companions`, icon: "🤖", label: "AI Companions" },
+          { href: `/projects/${projectId}/versions`,   icon: "📸", label: "Version history" },
+          { href: `/projects/${projectId}/members`,    icon: "👥", label: "Project access" },
+        ].map(({ href, icon, label }) => (
+          <Link key={href} href={href}
+            className={`flex items-center gap-2 text-[11px] py-1 transition-colors ${
+              pathname === href ? "text-[#2563EB] font-semibold" : "text-[#6B7280] hover:text-[#111827]"
+            }`}>
+            <span>{icon}</span> {label}
+          </Link>
+        ))}
       </div>
 
       {/* Footer */}

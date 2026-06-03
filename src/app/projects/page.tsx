@@ -1,11 +1,16 @@
 import Link from "next/link";
-import { getProjects, initSchema } from "@/lib/db";
+import { UserButton } from "@clerk/nextjs";
+import { getOrCreateUser } from "@/lib/auth";
+import { getProjectsForUser, isAdmin, initSchema } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
   await initSchema();
-  const projects = await getProjects();
+  const user = await getOrCreateUser();
+  const userId = user?.id as string;
+  const admin = userId ? await isAdmin(userId) : false;
+  const projects = userId ? await getProjectsForUser(userId) : [];
 
   return (
     <div className="min-h-screen bg-[#F9FAFB]">
@@ -17,12 +22,20 @@ export default async function ProjectsPage() {
           </h1>
           <p className="text-[10px] text-[#6B7280]">Your negotiation projects</p>
         </div>
-        <Link
-          href="/projects/new"
-          className="bg-[#2563EB] text-white text-[11px] font-semibold px-4 py-2 rounded hover:bg-[#1D4ED8] transition-colors"
-        >
-          + New project
-        </Link>
+        <div className="flex items-center gap-4">
+          {admin && (
+            <Link href="/admin" className="text-[10px] text-[#6B7280] hover:text-[#111827] border border-[#E5E7EB] rounded px-3 py-1.5">
+              ⚙ Admin
+            </Link>
+          )}
+          <Link
+            href="/projects/new"
+            className="bg-[#2563EB] text-white text-[11px] font-semibold px-4 py-2 rounded hover:bg-[#1D4ED8] transition-colors"
+          >
+            + New project
+          </Link>
+          <UserButton afterSignOutUrl="/sign-in" />
+        </div>
       </header>
 
       <main className="px-8 py-8 max-w-4xl">
