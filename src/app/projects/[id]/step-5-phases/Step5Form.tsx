@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 const PHASES = [
@@ -114,7 +114,13 @@ export default function Step5Form({ projectId, initialData }: { projectId: strin
         </div>
       ))}
 
-      <AIPlaceholder question="Where is your phase plan weakest? Which phase are you least prepared for — and what would the OP do if they sensed that weakness?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="step_5_phases"
+        pageTitle="Step 5 — Manage Phases"
+        getPageData={() => f}
+        question="Where is your phase plan weakest? Which phase are you least prepared for — and what would the OP do if they sensed that weakness?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import { Field } from "@/components/form/Field";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 type F = Record<string, string>;
@@ -55,7 +55,13 @@ export default function Step3Form({ projectId, initialData }: { projectId: strin
         <Field label="Do Time, Place and Mood support our Style choices? What adjustments are needed?" guidance="Step back and assess the full Climate picture. Is it aligned with Step 2's style choices?" value={f.climate_comment} onChange={(v) => set("climate_comment", v)} multiline rows={4} />
       </SectionCard>
 
-      <AIPlaceholder question="Where does your climate plan contradict your style choices? What would a Red 8 player do with Time and Place that a Blue 7 player would not — and which one are you?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="step_3_climate"
+        pageTitle="Step 3 — Control Climate"
+        getPageData={() => f}
+        question="Where does your climate plan contradict your style choices? What would a Red 8 player do with Time and Place that a Blue 7 player would not — and which one are you?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

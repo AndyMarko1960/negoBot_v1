@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 const TACTIC_SECTIONS = [
@@ -80,7 +80,13 @@ export default function Step4Form({ projectId, initialData }: { projectId: strin
         <TacticSection key={s.key} sectionKey={s.key} title={s.title} guidance={s.guidance} values={f} onChange={set} />
       ))}
 
-      <AIPlaceholder question="Which of your planned tactics contradicts your stated style? Which tactic is the OP most likely to use that you are least prepared to counter?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="step_4_tactics"
+        pageTitle="Step 4 — Tactics & Counters"
+        getPageData={() => f}
+        question="Which of your planned tactics contradicts your stated style? Which tactic is the OP most likely to use that you are least prepared to counter?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

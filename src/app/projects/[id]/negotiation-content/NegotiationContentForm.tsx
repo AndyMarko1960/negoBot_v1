@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Field, SelectField } from "@/components/form/Field";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 type Fields = Record<string, string>;
@@ -129,7 +129,13 @@ export default function NegotiationContentForm({
         />
       </SectionCard>
 
-      <AIPlaceholder question="What is the most dangerous assumption the OP might make about us? How does it affect our preparation — and how will we correct or exploit it?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="negotiation_content"
+        pageTitle="Negotiation Content"
+        getPageData={() => f}
+        question="What is the most dangerous assumption the OP might make about us? How does it affect our preparation — and how will we correct or exploit it?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

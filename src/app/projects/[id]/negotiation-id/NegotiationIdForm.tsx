@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Field, SelectField } from "@/components/form/Field";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 const RELATIONSHIP_OPTIONS = [
@@ -169,7 +169,13 @@ export default function NegotiationIdForm({
         </div>
       </SectionCard>
 
-      <AIPlaceholder question="What does your choice of overall process approach reveal about your assumptions regarding the OP's intentions? What if those assumptions are wrong?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="negotiation_id"
+        pageTitle="Negotiation ID"
+        getPageData={() => f}
+        question="What does your choice of overall process approach reveal about your assumptions regarding the OP's intentions? What if those assumptions are wrong?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 interface Objective {
@@ -168,7 +168,14 @@ export default function ObjectivesForm({
         </div>
       </SectionCard>
 
-      <AIPlaceholder question="Where are the ranges furthest apart? What common ground exists between the OP's and our positions that has not yet been exploited?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="objectives"
+        pageTitle="Objectives & Range"
+        getPageData={() => ({ objectives: JSON.stringify(objectives), ...f })}
+        question="Where are the ranges furthest apart? What common ground exists between the OP's and our positions that has not yet been exploited?"
+        showCommonGround={true}
+      />
 
       <SaveBar onSave={handleSave} status={status} />
     </div>

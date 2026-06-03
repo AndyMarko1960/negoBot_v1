@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import { Field, SelectField } from "@/components/form/Field";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 type F = Record<string, string>;
@@ -108,7 +108,13 @@ export default function RehearsalForm({ projectId, initialData }: { projectId: s
         <Field label="Actions before the next rehearsal or the live negotiation" guidance="What specific changes will you make to your preparation as a result of this rehearsal?" value={f.actions} onChange={(v) => set("actions", v)} multiline rows={3} />
       </SectionCard>
 
-      <AIPlaceholder question="What did the rehearsal reveal that your preparation had missed? What is the single most important change to make before the live negotiation?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="rehearsal"
+        pageTitle="Rehearsal"
+        getPageData={() => f}
+        question="What did the rehearsal reveal that your preparation had missed? What is the single most important change to make before the live negotiation?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

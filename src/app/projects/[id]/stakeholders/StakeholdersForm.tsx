@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 // ── Constants ────────────────────────────────────────────────────────────────
@@ -384,7 +384,13 @@ export default function StakeholdersForm({
         />
       </SectionCard>
 
-      <AIPlaceholder question="Looking at the relationship matrix, where are the most critical relationship gaps? What is the risk if we fail to address them before the negotiation?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="stakeholders"
+        pageTitle="Stakeholders"
+        getPageData={() => ({ op_stakeholders: JSON.stringify(opList), us_stakeholders: JSON.stringify(usList), third_stakeholders: JSON.stringify(thirdList), relationship_matrix: JSON.stringify(matrix) })}
+        question="Looking at the relationship matrix, where are the most critical relationship gaps? What is the risk if we fail to address them before the negotiation?"
+      />
 
       <SaveBar onSave={handleSave} status={status} />
     </div>

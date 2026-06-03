@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import { Field, SelectField } from "@/components/form/Field";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 type F = Record<string, string>;
@@ -68,7 +68,13 @@ export default function PostAuditForm({ projectId, initialData }: { projectId: s
         <Field label="Key lessons for future negotiations" guidance="What are the 3–5 most important things you are taking away from this negotiation?" value={f.key_lessons} onChange={(v) => set("key_lessons", v)} multiline rows={4} />
       </SectionCard>
 
-      <AIPlaceholder question="Be honest: did you win what you could have won? What one thing, done differently, would have improved the outcome most — and why didn't you do it?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="post_audit"
+        pageTitle="Post-Negotiation Audit"
+        getPageData={() => f}
+        question="Be honest: did you win what you could have won? What one thing, done differently, would have improved the outcome most — and why didn't you do it?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 const STYLE_OPTIONS = [
@@ -112,7 +112,13 @@ export default function Step2Form({ projectId, initialData, objectivesData }: {
         <textarea rows={5} className={inputCls} value={f.reflexions} onChange={(e) => set("reflexions", e.target.value)} placeholder="Looking at all the style choices above, what patterns do you notice? Where are the tensions? What would happen if the OP shifted style mid-negotiation?" />
       </SectionCard>
 
-      <AIPlaceholder question="Are your style choices consistent with your process approach and your objectives? Where is the greatest risk of a style mismatch — and what is the consequence?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="step_2_style"
+        pageTitle="Step 2 — Choose Style"
+        getPageData={() => ({ ...f, obj_styles: JSON.stringify(objStyles) })}
+        question="Are your style choices consistent with your process approach and your objectives? Where is the greatest risk of a style mismatch — and what is the consequence?"
+      />
 
       <SaveBar onSave={() => save({ ...f, obj_styles: JSON.stringify(objStyles) })} status={status} />
     </div>

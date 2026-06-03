@@ -62,6 +62,20 @@ export default function Sidebar({ projectId, projectName, projectNumber }: Sideb
         })}
       </nav>
 
+      {/* AI Companions link */}
+      <div className="px-4 py-3 border-t border-[#E5E7EB]">
+        <Link
+          href={`/projects/${projectId}/companions`}
+          className={`flex items-center gap-2 text-[11px] py-1.5 transition-colors ${
+            pathname === `/projects/${projectId}/companions`
+              ? "text-[#2563EB] font-semibold"
+              : "text-[#6B7280] hover:text-[#111827]"
+          }`}
+        >
+          <span>🤖</span> AI Companions
+        </Link>
+      </div>
+
       {/* Footer */}
       <div className="px-4 py-3 border-t border-[#E5E7EB]">
         <p className="text-[9px] text-[#9CA3AF]">ENS Negotiation Companion</p>

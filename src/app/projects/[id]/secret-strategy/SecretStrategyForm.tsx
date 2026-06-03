@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import { Field } from "@/components/form/Field";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 type F = Record<string, string>;
@@ -85,7 +85,13 @@ export default function SecretStrategyForm({ projectId, initialData }: { project
         />
       </SectionCard>
 
-      <AIPlaceholder question="Is this truly a Secret Strategy — or is it still a push in disguise? What would the OP need to believe or feel for your strategy to work? Have you created those conditions?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="secret_strategy"
+        pageTitle="ENS Secret Strategy"
+        getPageData={() => f}
+        question="Is this truly a Secret Strategy — or is it still a push in disguise? What would the OP need to believe or feel for your strategy to work? Have you created those conditions?"
+      />
 
       <SaveBar onSave={() => save(f)} status={status} />
     </div>

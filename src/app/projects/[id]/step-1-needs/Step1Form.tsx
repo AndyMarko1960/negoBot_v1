@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SectionCard from "@/components/form/SectionCard";
 import SaveBar from "@/components/form/SaveBar";
-import AIPlaceholder from "@/components/form/AIPlaceholder";
+import AIChallenge from "@/components/AIChallenge";
 import { usePageSave } from "@/hooks/usePageSave";
 
 interface StakeholderNeeds {
@@ -99,7 +99,14 @@ export default function Step1Form({ projectId, initialData, stakeholderData }: {
         </SectionCard>
       )}
 
-      <AIPlaceholder question="Where do the hidden needs of the OP conflict with their stated needs? What does this reveal about how we should frame our proposals?" />
+      <AIChallenge
+        projectId={projectId}
+        pageKey="step_1_needs"
+        pageTitle="Step 1 — Diagnose Needs"
+        getPageData={() => ({ op_needs: JSON.stringify(opNeeds), us_needs: JSON.stringify(usNeeds), third_needs: JSON.stringify(thirdNeeds) })}
+        question="Where do the hidden needs of the OP conflict with their stated needs? What does this reveal about how we should frame our proposals?"
+        showCommonGround={true}
+      />
 
       <SaveBar onSave={handleSave} status={status} />
     </div>
