@@ -1,11 +1,10 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import Step4Form from "./Step4Form";
 
-export default function Step4TacticsPage() {
-  return (
-    <PageShell
-      title="Step 4 — Tactics & Counters"
-      statement="Plan the tactical game across all phases — pre, during, post. Every tactic is also a counter. OP tactics (blue) on the left; our tactics (red) on the right."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function Step4Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const data = await getPageData(id, "step_4_tactics");
+  return <Step4Form projectId={id} initialData={data} />;
 }

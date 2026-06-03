@@ -1,11 +1,10 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import SecretStrategyForm from "./SecretStrategyForm";
 
-export default function SecretStrategyPage() {
-  return (
-    <PageShell
-      title="ENS Secret Strategy"
-      statement="Those convinced against their will are of the same opinion still. Move from push (red) approaches to secret strategy (blue) approaches that shift perception without pressure."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function SecretStrategyPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const data = await getPageData(id, "secret_strategy");
+  return <SecretStrategyForm projectId={id} initialData={data} />;
 }

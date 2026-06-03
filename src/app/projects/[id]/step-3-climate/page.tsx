@@ -1,11 +1,10 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import Step3Form from "./Step3Form";
 
-export default function Step3ClimatePage() {
-  return (
-    <PageShell
-      title="Step 3 — Control Climate"
-      statement="Use Time, Place and Mood to support your style choices. Control the environment to gain advantage and build common ground."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function Step3Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const data = await getPageData(id, "step_3_climate");
+  return <Step3Form projectId={id} initialData={data} />;
 }

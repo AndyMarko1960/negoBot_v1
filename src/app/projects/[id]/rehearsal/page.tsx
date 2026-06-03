@@ -1,11 +1,10 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import RehearsalForm from "./RehearsalForm";
 
-export default function RehearsalPage() {
-  return (
-    <PageShell
-      title="Rehearsal — No Show = No Go"
-      statement="Failing to prepare is preparing to fail. Rehearse with your team, assign roles, play the OP, give structured critical feedback, and capture learning."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function RehearsalPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const data = await getPageData(id, "rehearsal");
+  return <RehearsalForm projectId={id} initialData={data} />;
 }

@@ -1,11 +1,14 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import NegotiationContentForm from "./NegotiationContentForm";
 
-export default function NegotiationContentPage() {
-  return (
-    <PageShell
-      title="Negotiation Content"
-      statement="Document the substance of the negotiation: history, facts, data, issues, and assumptions — from the OP's perspective first, then ours."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function NegotiationContentPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const data = await getPageData(id, "negotiation_content");
+  return <NegotiationContentForm projectId={id} initialData={data} />;
 }

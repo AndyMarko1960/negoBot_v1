@@ -1,11 +1,14 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import StakeholdersForm from "./StakeholdersForm";
 
-export default function StakeholdersPage() {
-  return (
-    <PageShell
-      title="Stakeholders"
-      statement="Map everyone involved: the OP first, then our side, then third parties. Assess each person's role, influence, position toward us, style, and DISCflow profile. Build the relationship matrix."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function StakeholdersPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const data = await getPageData(id, "stakeholders");
+  return <StakeholdersForm projectId={id} initialData={data} />;
 }

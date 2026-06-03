@@ -1,11 +1,13 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import Step2Form from "./Step2Form";
 
-export default function Step2StylePage() {
-  return (
-    <PageShell
-      title="Step 2 — Choose Style"
-      statement="Decide on the high-level negotiation style for each side, then refine it per objective and per participant. Red 10–1 (competitive) to Blue 1–10 (collaborative)."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function Step2Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const [data, objectivesData] = await Promise.all([
+    getPageData(id, "step_2_style"),
+    getPageData(id, "objectives"),
+  ]);
+  return <Step2Form projectId={id} initialData={data} objectivesData={objectivesData} />;
 }

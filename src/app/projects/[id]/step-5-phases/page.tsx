@@ -1,11 +1,10 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import Step5Form from "./Step5Form";
 
-export default function Step5PhasesPage() {
-  return (
-    <PageShell
-      title="Step 5 — Manage Phases"
-      statement="Structure how each side will manage the negotiation phases: Introductory, Differentiation, Integration, Settlement, Post-Settlement."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function Step5Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const data = await getPageData(id, "step_5_phases");
+  return <Step5Form projectId={id} initialData={data} />;
 }

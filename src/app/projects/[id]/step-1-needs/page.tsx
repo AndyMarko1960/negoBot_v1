@@ -1,11 +1,13 @@
-import PageShell from "@/components/PageShell";
+import { getPageData } from "@/lib/db";
+import Step1Form from "./Step1Form";
 
-export default function Step1NeedsPage() {
-  return (
-    <PageShell
-      title="Step 1 — Diagnose Needs"
-      statement="Define the stated (organisational) and hidden (personal) needs of every stakeholder. OP first (blue), then our side (red), then third parties (orange)."
-      comingSoon
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function Step1Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const [data, stakeholderData] = await Promise.all([
+    getPageData(id, "step_1_needs"),
+    getPageData(id, "stakeholders"),
+  ]);
+  return <Step1Form projectId={id} initialData={data} stakeholderData={stakeholderData} />;
 }
